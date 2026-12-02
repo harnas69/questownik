@@ -1,0 +1,55 @@
+/* Tokeny: kolory i wymiary. Motyw ciemny to jeden blok. Atrybut data-theme ustawia
+   skrypt w index.html i src/lib/theme.ts (także dla trybu "auto"). */
+:root {
+  color-scheme: light;
+  --bg: #f8f7f3;
+  --surface: #ffffff;
+  --surface-2: #f1efe8;
+  --text: #16181d;
+  --muted: #565c68;
+  --border: #e0ddd3;
+  --border-strong: #b9b5a8;
+  --control-border: #8a8678;
+  --placeholder: #686c77;
+  --primary: #ffd43b;
+  --primary-hover: #f6c60f;
+  --on-primary: #16130a;
+  --link: #14559e;
+  --focus: #14559e;
+  --good: #1d7a33;
+  --good-bg: #e8f6ec;
+  --good-border: #b5dec0;
+  --bad: #c0262d;
+  --bad-bg: #fdecec;
+  --bad-border: #f1b6b9;
+  --on-bad: #ffffff;
+  --radius-sm: 10px;
+  --radius: 14px;
+  --radius-lg: 20px;
+  --shadow-sm: 0 1px 2px rgb(20 20 10 / 0.06), 0 2px 8px rgb(20 20 10 / 0.05);
+  --shadow-md: 0 8px 28px rgb(20 20 10 / 0.16);
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0f1115;
+  --surface: #171a20;
+  --surface-2: #1f232b;
+  --text: #eef0f3;
+  --muted: #a9b0bb;
+  --border: #2c323c;
+  --border-strong: #4a525f;
+  --control-border: #6e7788;
+  --placeholder: #9aa1ad;
+  --link: #7cc4ff;
+  --focus: #7cc4ff;
+  --good: #6fdc8c;
+  --good-bg: #12261a;
+  --good-border: #25503a;
+  --bad: #ff8c8c;
+  --bad-bg: #2b1517;
+  --bad-border: #6b2c31;
+  --on-bad: #16130a;
+  --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.4);
+  --shadow-md: 0 8px 28px rgb(0 0 0 / 0.55);
+}

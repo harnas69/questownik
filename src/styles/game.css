@@ -1,0 +1,58 @@
+/* Gra: zadania, postęp, skaner QR, arkusz kodów QR, ekran końcowy */
+.hud { display: flex; justify-content: space-between; gap: 8px; }
+.prompt { font-size: 1.2rem; }
+.progress-label { display: flex; justify-content: space-between; font-size: 0.9rem; color: var(--muted); margin-bottom: 6px; }
+.progress { height: 10px; background: var(--surface-2); border: 1px solid var(--border); border-radius: 999px; overflow: hidden; }
+.progress > div { height: 100%; background: linear-gradient(90deg, var(--good), #3fb55a); transition: width 0.3s; }
+.distance { text-align: center; display: flex; flex-direction: column; gap: 8px; align-items: center; }
+.big-score { font-size: 3rem; font-weight: 800; line-height: 1; letter-spacing: -0.02em; }
+.big-score .unit { font-size: 1.4rem; font-weight: 700; }
+
+.task-form { display: flex; flex-direction: column; gap: 12px; }
+.options { border: 0; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.options legend.prompt { padding: 0; margin-bottom: 10px; }
+.opt {
+  display: flex; gap: 12px; align-items: center; padding: 14px; min-height: 56px;
+  border: 1.5px solid var(--control-border); border-radius: var(--radius); font-size: 1.1rem;
+  cursor: pointer; background: var(--surface); transition: border-color 0.15s, background-color 0.15s;
+}
+.opt:hover { border-color: var(--text); }
+.opt.sel { border-color: var(--text); background: var(--surface-2); box-shadow: inset 0 0 0 1px var(--text); }
+.opt:focus-within { outline: 3px solid var(--focus); outline-offset: 2px; }
+.arrived {
+  text-align: center; font-size: 1.2rem; font-weight: 800;
+  background: var(--primary); color: var(--on-primary); border-radius: var(--radius); padding: 10px;
+}
+.photo-box { display: flex; flex-direction: column; gap: 12px; }
+.photo-preview { width: 100%; max-height: 50vh; object-fit: contain; background: #000; border-radius: var(--radius); }
+.photo-pick { display: flex; padding: 14px; }
+
+.scanner { display: flex; flex-direction: column; gap: 8px; }
+.scan-view {
+  position: relative; width: min(100%, 60vh); aspect-ratio: 1 / 1; margin: 0 auto;
+  background: #000; border: 1px solid var(--border-strong); border-radius: var(--radius); overflow: hidden;
+}
+.scanner .scan-view video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.scan-frame {
+  position: absolute; inset: 18%; border: 3px solid var(--primary); border-radius: 12px;
+  box-shadow: 0 0 0 9999px rgb(0 0 0 / 0.35); pointer-events: none;
+}
+
+.qr-grid { list-style: none; margin: 16px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
+.qr-card {
+  border: 1px solid var(--border-strong); border-radius: var(--radius); padding: 12px; background: var(--surface);
+  display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center;
+}
+.qr-card h2 { margin: 0; }
+.qr-card img { background: #fff; border-radius: var(--radius-sm); max-width: 100%; height: auto; }
+.qr-text { font-size: 1.2rem; }
+
+.finish-card { text-align: center; align-items: center; gap: 10px; }
+.finish-flag { font-size: 2.6rem; line-height: 1; }
+.finish-card .lead { color: var(--text); font-weight: 600; }
+.place-line { font-size: 1.3rem; font-weight: 800; }
+.finish-card .bar { width: 100%; }
+.tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; width: 100%; margin: 4px 0 0; }
+.tile { border: 1px solid var(--border); border-radius: var(--radius); padding: 10px 6px; background: var(--surface-2); }
+.tile dt { font-size: 0.75rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+.tile dd { margin: 0; font-size: 1.25rem; font-weight: 800; }

@@ -10,7 +10,18 @@ import { PageSkeleton } from './components/Skeleton'
 import HomePage from './pages/HomePage'
 import NotFoundPage from './pages/NotFoundPage'
 import PlayPage from './pages/PlayPage'
-import './index.css'
+import './styles/tokens.css'
+import './styles/base.css'
+import './styles/layout.css'
+import './styles/components.css'
+import './styles/home.css'
+import './styles/map.css'
+import './styles/game.css'
+import './styles/editor.css'
+import './styles/account.css'
+import './styles/ranking.css'
+import './styles/media.css'
+import { initTheme } from './lib/theme'
 
 const EditorPage = lazy(() => import('./pages/EditorPage'))
 const RankingPage = lazy(() => import('./pages/RankingPage'))
@@ -65,6 +76,7 @@ const router = createBrowserRouter([
   },
 ])
 
+initTheme()
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <RouterProvider router={router} />

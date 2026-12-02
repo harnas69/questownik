@@ -1,0 +1,56 @@
+/* Tryby mediów: druk, ograniczony ruch, wysoki kontrast. Ten plik ładuje się ostatni. */
+@media print {
+  .site-header, .site-footer, .offline, .skip, .no-print { display: none !important; }
+  body { background: #fff; color: #000; }
+  .qr-grid { grid-template-columns: repeat(2, 1fr); }
+  .qr-card { break-inside: avoid; border: 2px solid #000; background: #fff; color: #000; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
+
+@media (forced-colors: active) {
+  input[type="checkbox"] {
+    forced-color-adjust: none;
+    background: Canvas;
+    border: 2px solid ButtonText;
+  }
+  input[type="checkbox"]:checked { background: Highlight; border-color: Highlight; }
+  input[type="checkbox"]:checked::after { color: HighlightText; }
+
+  .num-pin {
+    forced-color-adjust: none;
+    background: Canvas;
+    color: CanvasText;
+    border: 3px solid ButtonText;
+    box-shadow: none;
+  }
+  .num-pin.sel {
+    background: Highlight;
+    color: HighlightText;
+    border-color: ButtonText;
+    outline: 3px solid Highlight;
+    outline-offset: 2px;
+  }
+
+  .badge, .chip, .chip-s, .status { border: 1px solid ButtonText; }
+  .badge.near {
+    forced-color-adjust: none;
+    background: Highlight;
+    color: HighlightText;
+    border-color: Highlight;
+  }
+
+  .progress, .bar, .rk-bar {
+    forced-color-adjust: none;
+    background: Canvas;
+    border: 1px solid CanvasText;
+  }
+  .progress > div, .bar > span, .rk-bar > span { background: Highlight; }
+
+  .tabs > button[role="tab"][aria-selected="true"] { border-bottom-color: Highlight; }
+  .opt.sel { border-color: Highlight; outline: 2px solid Highlight; }
+  .pw-toggle[aria-pressed="true"] { border: 2px solid Highlight; }
+  .pd-step { border: 2px solid CanvasText; }
+}

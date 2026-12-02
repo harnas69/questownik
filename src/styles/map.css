@@ -1,0 +1,23 @@
+/* Mapy (Leaflet): wspólne dla gry i edytora */
+.leaflet-container { z-index: 0; font: inherit; }
+.leaflet-touch .leaflet-bar a, .leaflet-bar a { width: 44px; height: 44px; line-height: 44px; font-size: 1.4rem; }
+.leaflet-control-attribution a { display: inline-block; padding: 6px 3px; }
+.num-pin-wrap, .pin { background: none; border: 0; }
+.num-pin {
+  display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%;
+  background: #fff; color: #111; border: 3px solid #1c7ed6; font-weight: 800; font-size: 1rem;
+  box-shadow: 0 2px 5px rgb(0 0 0 / 0.45);
+}
+.num-pin.sel { background: #ffd43b; border-color: #d9480f; }
+.pin { font-size: 2rem; line-height: 1; filter: drop-shadow(0 2px 2px rgb(0 0 0 / 0.45)); }
+
+.map-block { display: flex; flex-direction: column; gap: 8px; }
+.map-wrap {
+  position: relative; isolation: isolate; overflow: hidden;
+  border: 1px solid var(--border-strong); border-radius: var(--radius);
+}
+.map-wrap .leaflet-container { height: min(52vh, 400px); min-height: 260px; width: 100%; }
+.map-loading {
+  display: grid; place-items: center; height: min(52vh, 400px); min-height: 260px;
+  color: var(--muted); background: var(--surface-2);
+}
