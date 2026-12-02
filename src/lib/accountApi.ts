@@ -1,6 +1,7 @@
 import { supabase } from './supabase'
 import type { LibraryFilters } from './libraryFilters'
 import type { DraftPoint, TaskType } from '../types/route'
+import { classifyRpcError, rpcErrorCode, rpcMessage } from './rpcError'
 
 export interface TemplateItem {
   id: string
@@ -162,29 +163,44 @@ export async function deleteMyAccount(): Promise<void> {
 }
 
 export function accountErrorMessage(e: unknown): string {
-  const msg = (e as { message?: string } | null)?.message ?? ''
-  if (msg.includes('account required')) return 'Sesja wygasła. Zaloguj się ponownie.'
-  if (msg.includes('route limit'))
-    return 'Osiągnięto limit 100 tras na koncie. Usuń niepotrzebne trasy.'
-  if (msg.includes('game limit'))
-    return 'Osiągnięto limit 200 gier na koncie. Usuń stare gry w ich panelach.'
-  if (msg.includes('publish limit'))
-    return 'Możesz mieć najwyżej 20 publicznych tras. Wycofaj którąś z biblioteki.'
-  if (msg.includes('report limit')) return 'Wysłano dziś zbyt wiele zgłoszeń. Spróbuj jutro.'
-  if (msg.includes('invalid author')) return 'Podaj nazwę autora (od 1 do 40 znaków).'
-  if (msg.includes('invalid description')) return 'Opis może mieć najwyżej 300 znaków.'
-  if (msg.includes('invalid subject')) return 'Wybierz przedmiot z listy.'
-  if (msg.includes('invalid level')) return 'Wybierz poziom z listy.'
-  if (msg.includes('invalid city')) return 'Nazwa miasta może mieć najwyżej 40 znaków.'
-  if (msg.includes('invalid reason')) return 'Wybierz powód zgłoszenia.'
-  if (msg.includes('publish blocked'))
-    return 'Publikowanie jest zablokowane: dwie Twoje trasy zostały ukryte po zgłoszeniach. Skontaktuj się z administratorem serwisu.'
-  if (msg.includes('hidden content'))
-    return 'Ta trasa ma taką samą treść jak trasa ukryta po zgłoszeniach, więc nie można jej opublikować.'
-  if (msg.includes('hidden'))
-    return 'Ta trasa jest ukryta po zgłoszeniach i nie można jej opublikować.'
-  if (msg.includes('already owned')) return 'Ta trasa należy już do innego konta.'
-  if (msg.includes('forbidden')) return 'Brak dostępu do tej trasy (mogła zostać wycofana).'
-  if (/^(Punkt \d+:|Nieprawidłowy tytuł|Trasa musi)/.test(msg)) return msg
+  switch (rpcErrorCode(e)) {
+    case 'account_required':
+      return 'Sesja wygasła. Zaloguj się ponownie.'
+    case 'route_limit':
+      return 'Osiągnięto limit 100 tras na koncie. Usuń niepotrzebne trasy.'
+    case 'game_limit':
+      return 'Osiągnięto limit 200 gier na koncie. Usuń stare gry w ich panelach.'
+    case 'publish_limit':
+      return 'Możesz mieć najwyżej 20 publicznych tras. Wycofaj którąś z biblioteki.'
+    case 'report_limit':
+      return 'Wysłano dziś zbyt wiele zgłoszeń. Spróbuj jutro.'
+    case 'invalid_author':
+      return 'Podaj nazwę autora (od 1 do 40 znaków).'
+    case 'invalid_description':
+      return 'Opis może mieć najwyżej 300 znaków.'
+    case 'invalid_subject':
+      return 'Wybierz przedmiot z listy.'
+    case 'invalid_level':
+      return 'Wybierz poziom z listy.'
+    case 'invalid_city':
+      return 'Nazwa miasta może mieć najwyżej 40 znaków.'
+    case 'invalid_reason':
+      return 'Wybierz powód zgłoszenia.'
+    case 'publish_blocked':
+      return 'Publikowanie jest zablokowane: dwie Twoje trasy zostały ukryte po zgłoszeniach. Skontaktuj się z administratorem serwisu.'
+    case 'hidden_content':
+      return 'Ta trasa ma taką samą treść jak trasa ukryta po zgłoszeniach, więc nie można jej opublikować.'
+    case 'hidden':
+      return 'Ta trasa jest ukryta po zgłoszeniach i nie można jej opublikować.'
+    case 'already_owned':
+      return 'Ta trasa należy już do innego konta.'
+    case 'forbidden':
+      return 'Brak dostępu do tej trasy (mogła zostać wycofana).'
+  }
+  // Komunikaty walidacji z danymi, np. "Punkt 3: nieprawidłowy promień"
+  const text = rpcMessage(e)
+  if (text !== null && classifyRpcError(e) === 'invalid' && /^(Punkt \d+:|Nieprawidłowy tytuł|Trasa musi)/.test(text)) {
+    return text
+  }
   return 'Operacja nie powiodła się. Sprawdź internet i spróbuj ponownie.'
 }

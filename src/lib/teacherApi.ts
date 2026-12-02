@@ -40,10 +40,7 @@ export interface TeamResult extends SessionRow {
   results: PointResultRow[]
 }
 
-export function isForbidden(e: unknown): boolean {
-  const msg = (e as { message?: string } | null)?.message ?? ''
-  return msg.includes('forbidden')
-}
+export { isForbidden } from './rpcError'
 
 async function call<T>(fn: string, args: Record<string, unknown>): Promise<T> {
   const { data, error } = await supabase.rpc(fn, args)

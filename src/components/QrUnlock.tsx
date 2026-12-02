@@ -1,7 +1,9 @@
 import { Suspense, lazy, useCallback, useEffect, useRef, useState } from 'react'
 import type { FormEvent } from 'react'
 import { extractToken } from '../lib/qr'
-import { unlockErrorKind, unlockPoint } from '../lib/sessionApi'
+import { classifyRpcError } from '../lib/rpcError'
+import { unlockPoint } from '../lib/sessionApi'
+import { unlockMessage } from '../lib/unlockMessage'
 import FocusHeading from './FocusHeading'
 
 const QrScanner = lazy(() => import('./QrScanner'))
@@ -38,16 +40,7 @@ export default function QrUnlock({
         onUnlocked()
       } catch (e) {
         console.error(e)
-        const kind = unlockErrorKind(e)
-        setMessage(
-          kind === 'wrong'
-            ? 'Nieprawidłowy kod. Upewnij się, że skanujesz kartkę z właściwego miejsca.'
-            : kind === 'other'
-              ? `To kod z innego punktu. Teraz szukasz kodu dla punktu ${index + 1}.`
-              : kind === 'closed'
-                ? 'Nauczyciel zakończył tę grę.'
-                : 'Brak połączenia z serwerem. Sprawdź internet i spróbuj ponownie.'
-        )
+        setMessage(unlockMessage(classifyRpcError(e), index))
       } finally {
         setBusy(false)
       }
