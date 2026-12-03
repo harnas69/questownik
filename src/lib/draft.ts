@@ -104,3 +104,4 @@ export function saveDraft(key: string, d: DraftData): boolean {
     return false
   }
 }
+export const EMPTY_FINGERPRINT = fingerprint({ title: '', points: [], allowManual: false })
