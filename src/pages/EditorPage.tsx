@@ -330,10 +330,11 @@ function Editor({ uid }: { uid: string }) {
   // Zapis nie jest blokowany przyciskiem: błędne dane dają listę błędów i fokus na pierwszym polu
   const save = async () => {
     const found = validateRoute(title, points)
-    if (found.length > 0) {
+    const [first] = found
+    if (first) {
       setAttempted(true)
       setError(null)
-      goToError(found[0])
+      goToError(first)
       return
     }
     try {

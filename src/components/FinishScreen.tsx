@@ -98,7 +98,7 @@ export default function FinishScreen({
   let placeMedal: string | null = null
   let placeText: string | null = null
   if (place && place.total >= 2 && place.place <= 3) {
-    placeMedal = MEDAL[place.place - 1]
+    placeMedal = MEDAL[place.place - 1] ?? null
     placeText =
       place.place === 1
         ? place.unfinished

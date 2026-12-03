@@ -48,8 +48,8 @@ describe('validatePoints: treść zadania', () => {
 
   it('komunikaty mają wersję z numerem punktu i bez niego', () => {
     const [e] = validatePoints([ok({ content: { prompt: '' } })])
-    expect(e.message).toBe('Punkt 1: uzupełnij treść zadania.')
-    expect(e.text).toBe('Uzupełnij treść zadania.')
+    expect(e?.message).toBe('Punkt 1: uzupełnij treść zadania.')
+    expect(e?.text).toBe('Uzupełnij treść zadania.')
   })
 })
 
@@ -61,7 +61,7 @@ describe('validatePoints: quiz', () => {
   it('duplikaty ignorują wielkość liter i odstępy', () => {
     const errs = validatePoints([quiz(['Tak', '  tak ', 'nie'])])
     expect(where(errs)).toEqual(['0:option1'])
-    expect(errs[0].message).toContain('powtarza odpowiedź A')
+    expect(errs[0]?.message).toContain('powtarza odpowiedź A')
   })
 
   it('za długa odpowiedź', () => {

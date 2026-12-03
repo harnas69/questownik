@@ -77,7 +77,9 @@ export default function PlayPage() {
   const [starting, setStarting] = useState(false)
   const [startError, setStartError] = useState<string | null>(null)
   const [pos, setPos] = useState<GeoPos | null>(null)
-  const [gpsError, setGpsError] = useState<string | null>(null)
+  const [gpsError, setGpsError] = useState<string | null>(() =>
+    'geolocation' in navigator ? null : 'Ta przeglądarka nie obsługuje geolokalizacji.'
+  )
   const [unlocked, setUnlocked] = useState(false)
   const [qrUnlocked, setQrUnlocked] = useState<string | null>(null)
   const [showHelp, setShowHelp] = useState(false)
@@ -204,7 +206,6 @@ export default function PlayPage() {
   useEffect(() => {
     if (!started) return
     if (!navigator.geolocation) {
-      setGpsError('Ta przeglądarka nie obsługuje geolokalizacji.')
       return
     }
     const id = navigator.geolocation.watchPosition(
@@ -339,8 +340,9 @@ export default function PlayPage() {
 
   const total = route.points.reduce((sum, p) => sum + p.score, 0)
 
-  // Ekran końcowy
-  if (state.currentIdx >= route.points.length) {
+  // Ekran końcowy (brak bieżącego punktu)
+  const point = route.points[state.currentIdx]
+  if (!point) {
     return (
       <FinishScreen
         routeId={route.id}
@@ -356,7 +358,6 @@ export default function PlayPage() {
     )
   }
 
-  const point = route.points[state.currentIdx]
   const isQr = point.unlock === 'qr'
   const qrOpen = isQr && (qrUnlocked === point.id || isUnlockedLocal(sessionId, point.id))
   const dist = pos ? distanceM(pos.lat, pos.lng, point.lat, point.lng) : null

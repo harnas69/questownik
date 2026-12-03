@@ -24,7 +24,7 @@ export default function Tabs({ tabs, active, onChange, label, idPrefix = 'tab' }
     refs.current[active]?.scrollIntoView?.({ inline: 'nearest', block: 'nearest' })
   }, [active])
 
-  const onKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
+  const onKeyDown = (e: KeyboardEvent<HTMLElement>) => {
     const i = tabs.findIndex((t) => t.id === active)
     let next = -1
     if (e.key === 'ArrowRight') next = (i + 1) % tabs.length
@@ -32,14 +32,15 @@ export default function Tabs({ tabs, active, onChange, label, idPrefix = 'tab' }
     else if (e.key === 'Home') next = 0
     else if (e.key === 'End') next = tabs.length - 1
     if (next < 0) return
+    const target = tabs[next]
+    if (!target) return
     e.preventDefault()
-    const id = tabs[next].id
-    onChange(id)
-    refs.current[id]?.focus()
+    onChange(target.id)
+    refs.current[target.id]?.focus()
   }
 
   return (
-    <div className="tabs" role="tablist" aria-label={label} onKeyDown={onKeyDown}>
+    <div className="tabs" role="tablist" aria-label={label}>
       {tabs.map((t) => (
         <button
           key={t.id}
@@ -47,6 +48,7 @@ export default function Tabs({ tabs, active, onChange, label, idPrefix = 'tab' }
             refs.current[t.id] = el
           }}
           type="button"
+          onKeyDown={onKeyDown}
           role="tab"
           id={`${idPrefix}-${t.id}`}
           aria-selected={t.id === active}

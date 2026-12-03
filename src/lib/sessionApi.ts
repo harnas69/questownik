@@ -1,6 +1,7 @@
 import { supabase } from './supabase'
 import type { SessionRow } from './ranking'
 import type { AnswerResult, SessionState } from '../types/game'
+import { toAnswerResult, toSessionRows, toSessionState } from './sessionMap'
 
 export interface RouteInfo {
   id: string
@@ -26,26 +27,10 @@ export async function createSession(routeId: string, teamName: string): Promise<
   return data as string
 }
 
-interface RawResult {
-  correct: boolean
-  earned: number
-  attempts: number
-  current_idx: number
-  score: number
-  correct_count: number
-  finished_at: string | null
-}
-
-function toResult(d: RawResult): AnswerResult {
-  return {
-    correct: d.correct,
-    earned: d.earned,
-    attempts: d.attempts,
-    currentIdx: d.current_idx,
-    score: d.score,
-    correctCount: d.correct_count,
-    finishedAt: d.finished_at,
-  }
+function resultOrThrow(raw: unknown): AnswerResult {
+  const result = toAnswerResult(raw)
+  if (!result) throw new Error('Nieprawidłowa odpowiedź serwera')
+  return result
 }
 
 export async function submitAnswer(
@@ -61,7 +46,7 @@ export async function submitAnswer(
     p_skip: skip,
   })
   if (error) throw error
-  return toResult(data as RawResult)
+return resultOrThrow(data)
 }
 
 export async function submitPhoto(
@@ -75,7 +60,7 @@ export async function submitPhoto(
     p_image: image,
   })
   if (error) throw error
-  return toResult(data as RawResult)
+  return resultOrThrow(data)
 }
 
 export async function fetchSessionState(id: string): Promise<SessionState | null> {
@@ -86,14 +71,9 @@ export async function fetchSessionState(id: string): Promise<SessionState | null
     .maybeSingle()
   if (error) throw error
   if (!data) return null
-  return {
-    teamName: data.team_name,
-    currentIdx: data.current_idx,
-    score: data.score,
-    correctCount: data.correct_count,
-    startedAt: data.started_at,
-    finishedAt: data.finished_at,
-  }
+  const state = toSessionState(data)
+  if (!state) throw new Error('Nieprawidłowy stan sesji z serwera')
+  return state
 }
 
 export async function loadRouteInfo(code: string): Promise<RouteInfo> {
@@ -120,7 +100,7 @@ export async function fetchSessions(routeId: string): Promise<SessionRow[]> {
     .select('id, team_name, current_idx, score, correct_count, started_at, finished_at')
     .eq('route_id', routeId)
   if (error) throw error
-  return (data ?? []) as SessionRow[]
+  return toSessionRows(data)
 }
 
 export function subscribeSessions(routeId: string, onChange: () => void): () => void {

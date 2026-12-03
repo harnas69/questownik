@@ -73,10 +73,20 @@ interface BoundaryState {
   error: unknown
   chunk: boolean
   gaveUp: boolean
+  resetKey: string
 }
 
 class Boundary extends Component<BoundaryProps, BoundaryState> {
-  state: BoundaryState = { hasError: false, error: null, chunk: false, gaveUp: false }
+  constructor(props: BoundaryProps) {
+    super(props)
+    this.state = {
+      hasError: false,
+      error: null,
+      chunk: false,
+      gaveUp: false,
+      resetKey: props.resetKey,
+    }
+  }
 
   static getDerivedStateFromError(error: unknown): Partial<BoundaryState> {
     return { hasError: true, error, chunk: isChunkLoadError(error), gaveUp: false }
@@ -93,11 +103,13 @@ class Boundary extends Component<BoundaryProps, BoundaryState> {
     this.setState({ gaveUp: true })
   }
 
-  componentDidUpdate(prev: BoundaryProps) {
-    // Przejście na inną stronę zdejmuje ekran błędu
-    if (this.state.hasError && prev.resetKey !== this.props.resetKey) {
-      this.setState({ hasError: false, error: null, chunk: false, gaveUp: false })
-    }
+  // Przejście na inną stronę zdejmuje ekran błędu
+  static getDerivedStateFromProps(
+    props: BoundaryProps,
+    state: BoundaryState
+  ): Partial<BoundaryState> | null {
+    if (props.resetKey === state.resetKey) return null
+    return { hasError: false, error: null, chunk: false, gaveUp: false, resetKey: props.resetKey }
   }
 
   render() {

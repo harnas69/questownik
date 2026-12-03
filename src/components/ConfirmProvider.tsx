@@ -27,6 +27,18 @@ export default function ConfirmProvider({ children }: { children: ReactNode }) {
     dialog.current?.close()
     setOpts(null)
   }
+  
+  // Kliknięcie w tło (::backdrop) trafia w sam element <dialog>. Nasłuch jest natywny, bo reguły
+  // dostępności odradzają onClick na <dialog>. Klawiatura zamyka okno przez Esc (onCancel).
+  useEffect(() => {
+    const el = dialog.current
+    if (!el) return
+    const onClick = (e: MouseEvent) => {
+      if (e.target === el) close(false)
+    }
+    el.addEventListener('click', onClick)
+    return () => el.removeEventListener('click', onClick)
+  }, [])
 
   return (
     <ConfirmContext.Provider value={confirm}>
@@ -40,9 +52,7 @@ export default function ConfirmProvider({ children }: { children: ReactNode }) {
           e.preventDefault()
           close(false)
         }}
-        onClick={(e) => {
-          if (e.target === dialog.current) close(false)
-        }}
+
       >
         {opts && (
           <div className="dialog-body">

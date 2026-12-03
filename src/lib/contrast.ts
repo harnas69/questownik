@@ -1,7 +1,8 @@
 export function parseHex(hex: string): [number, number, number] {
   const m = /^#([0-9a-f]{6})$/i.exec(hex.trim())
-  if (!m) throw new Error(`Nieprawidłowy kolor (oczekiwano #rrggbb): ${hex}`)
-  const n = parseInt(m[1], 16)
+  const digits = m?.[1]
+  if (!digits) throw new Error(`Nieprawidłowy kolor (oczekiwano #rrggbb): ${hex}`)
+  const n = parseInt(digits, 16)
   return [(n >> 16) & 255, (n >> 8) & 255, n & 255]
 }
 

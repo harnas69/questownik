@@ -27,6 +27,8 @@ const REPORT_REASONS = [
   'Inny powód',
 ]
 
+const DEFAULT_REASON = 'Obraźliwa lub wulgarna treść'
+
 interface Applied {
   q: string
   sort: LibrarySort
@@ -50,7 +52,7 @@ export default function LibraryPage() {
 
   const [busyId, setBusyId] = useState<string | null>(null)
   const [reportingId, setReportingId] = useState<string | null>(null)
-  const [reason, setReason] = useState(REPORT_REASONS[0])
+  const [reason, setReason] = useState(DEFAULT_REASON)
 
   const req = useRef(0)
 
@@ -413,7 +415,7 @@ export default function LibraryPage() {
                           type="button"
                           onClick={() => {
                             setReportingId(reportingId === it.id ? null : it.id)
-                            setReason(REPORT_REASONS[0])
+                            setReason(DEFAULT_REASON) 
                           }}
                           aria-expanded={reportingId === it.id}
                         >

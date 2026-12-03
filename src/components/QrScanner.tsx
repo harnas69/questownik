@@ -51,8 +51,8 @@ export default function QrScanner({ onResult, onClose }: Props) {
         // Ciągła ostrość tam, gdzie przeglądarka na to pozwala (na iPhonie ostrość jest automatyczna)
         try {
           const track = s.getVideoTracks()[0]
-          const caps = (track.getCapabilities?.() ?? {}) as { focusMode?: string[] }
-          if (caps.focusMode?.includes('continuous')) {
+          const caps = (track?.getCapabilities?.() ?? {}) as { focusMode?: string[] }
+          if (track && caps.focusMode?.includes('continuous')) {
             await track.applyConstraints({
               advanced: [{ focusMode: 'continuous' }],
             } as unknown as MediaTrackConstraints)

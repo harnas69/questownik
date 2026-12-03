@@ -32,6 +32,6 @@ describe('sortRanking', () => {
       row({ id: 'w_grze', score: 20, current_idx: 2 }),
       row({ id: 'koniec', score: 20, finished_at: '2026-10-22T10:30:00Z' }),
     ])
-    expect(r[0].id).toBe('koniec')
+    expect(r[0]?.id).toBe('koniec')
   })
 })
