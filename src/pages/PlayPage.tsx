@@ -23,6 +23,7 @@ import { useDocumentTitle } from '../lib/useDocumentTitle'
 import { useOnline } from '../lib/useOnline'
 import { useWakeLock } from '../lib/useWakeLock'
 import type { AnswerResult, GameRoute, SessionState } from '../types/game'
+import { logError } from '../lib/log'
 
 function LoadFailure({ message, onRetry }: { message: string; onRetry: () => void }) {
   const heading = useRef<HTMLHeadingElement>(null)
@@ -150,7 +151,7 @@ export default function PlayPage() {
       if (!cancelled) setRoute(r)
     })().catch((e) => {
       if (cancelled) return
-      console.error(e)
+      logError('pages/PlayPage', e)
       setLoadError(
         isNetworkError(e)
           ? MSG_NO_ROUTE_OFFLINE
@@ -189,7 +190,7 @@ export default function PlayPage() {
           setStale(false)
         }
       } catch (e) {
-        if (!isNetworkError(e)) console.error(e)
+        if (!isNetworkError(e)) logError('pages/PlayPage', e)
       }
     }
     if (online) void sync()
@@ -260,7 +261,7 @@ export default function PlayPage() {
         setSessionId(id)
         setState(s)
       } catch (e) {
-        console.error(e)
+        logError('pages/PlayPage', e)
         setStartError(
           isGameClosed(e)
             ? 'Ta gra została zakończona przez nauczyciela.'

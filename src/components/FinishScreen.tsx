@@ -7,6 +7,7 @@ import { clearProgress } from '../lib/progress'
 import { sortRanking } from '../lib/ranking'
 import { fetchSessions, subscribeSessions } from '../lib/sessionApi'
 import type { SessionState } from '../types/game'
+import { logError } from '../lib/log'
 
 interface Props {
   routeId: string
@@ -65,7 +66,7 @@ export default function FinishScreen({
             })
           }
         })
-        .catch((e) => console.error(e))
+        .catch((e) => logError('components/FinishScreen', e))
 
     void refresh()
     const unsubscribe = subscribeSessions(routeId, () => void refresh())

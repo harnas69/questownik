@@ -23,6 +23,7 @@ import { useConfirm } from '../lib/confirm'
 import { plural } from '../lib/plural'
 import { parseTeacherLink } from '../lib/teacherLink'
 import { useNotice } from '../lib/useNotice'
+import { logError } from '../lib/log'
 
 type TabId = 'routes' | 'games' | 'settings'
 type GameFilter = 'all' | 'open' | 'closed'
@@ -86,7 +87,7 @@ function DeleteAccount() {
       await signOutAccount()
       navigate('/')
     } catch (err) {
-      console.error(err)
+      logError('pages/AccountPage', err)
       setError(accountErrorMessage(err))
       setBusy(false)
     }
@@ -148,7 +149,7 @@ function MyContent() {
         setGames(g)
       })
       .catch((e) => {
-        console.error(e)
+        logError('pages/AccountPage', e)
         if (!cancelled) setError('Nie udało się wczytać danych. Sprawdź internet i odśwież stronę.')
       })
     return () => {
@@ -175,7 +176,7 @@ function MyContent() {
       const code = await launchGame(t.id)
       navigate(`/nauczyciel/${code}#konto`)
     } catch (e) {
-      console.error(e)
+      logError('pages/AccountPage', e)
       setError(accountErrorMessage(e))
       setBusyId(null)
     }
@@ -199,7 +200,7 @@ function MyContent() {
       await reload()
       setNotice('Trasa została usunięta.')
     } catch (e) {
-      console.error(e)
+      logError('pages/AccountPage', e)
       setError(accountErrorMessage(e))
     } finally {
       setBusyId(null)
@@ -224,7 +225,7 @@ function MyContent() {
       setNotice(`Gra ${code} została dodana do Twojego konta (razem z trasą).`)
       setTab('games')
     } catch (err) {
-      console.error(err)
+      logError('pages/AccountPage', err)
       setError(accountErrorMessage(err))
     } finally {
       setClaiming(false)

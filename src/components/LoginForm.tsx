@@ -9,6 +9,7 @@ import {
   signInWithGoogle,
   signUpWithEmail,
 } from '../lib/auth'
+import { logError } from '../lib/log'
 
 type Mode = 'in' | 'up' | 'reset'
 
@@ -47,7 +48,7 @@ export default function LoginForm() {
     try {
       await signInWithGoogle()
     } catch (e) {
-      console.error(e)
+      logError('components/LoginForm', e)
       setFormError(authErrorMessage(e))
     }
   }
@@ -101,7 +102,7 @@ export default function LoginForm() {
         )
       }
     } catch (err) {
-      console.error(err)
+      logError('components/LoginForm', err)
       setFormError(authErrorMessage(err))
     } finally {
       setBusy(false)

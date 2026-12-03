@@ -5,6 +5,7 @@ import type { AdminReport } from '../lib/adminApi'
 import { useAuth } from '../lib/auth'
 import { useConfirm } from '../lib/confirm'
 import { BlockSkeleton, PageSkeleton } from '../components/Skeleton'
+import { logError } from '../lib/log'
 
 export default function AdminPage() {
   const { user, loading } = useAuth()
@@ -36,7 +37,7 @@ export default function AdminPage() {
         if (!cancelled) setReports(r)
       })
       .catch((e) => {
-        console.error(e)
+        logError('pages/AdminPage', e)
         if (!cancelled) setError('Nie udało się wczytać zgłoszeń.')
       })
     return () => {
@@ -63,7 +64,7 @@ export default function AdminPage() {
       await reload()
       setNotice(hide ? 'Trasa ukryta.' : 'Trasa przywrócona.')
     } catch (e) {
-      console.error(e)
+      logError('pages/AdminPage', e)
       setError('Nie udało się zmienić stanu trasy.')
     } finally {
       setBusyId(null)
@@ -85,7 +86,7 @@ export default function AdminPage() {
       await reload()
       setNotice('Trasa usunięta.')
     } catch (e) {
-      console.error(e)
+      logError('pages/AdminPage', e)
       setError('Nie udało się usunąć trasy.')
     } finally {
       setBusyId(null)

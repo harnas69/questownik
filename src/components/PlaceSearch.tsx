@@ -4,6 +4,7 @@ import ExternalLink from './ExternalLink'
 import { GeocodeError, MIN_QUERY, searchPlaces, shortLabel } from '../lib/geocode'
 import type { Bias, GeoResult } from '../lib/geocode'
 import { plural } from '../lib/plural'
+import { logError } from '../lib/log'
 
 interface Props {
   compact?: boolean
@@ -78,7 +79,7 @@ export default function PlaceSearch({ compact = false, getBias, onShow, onAdd }:
       )
     } catch (err) {
       if (ctrl.signal.aborted) return
-      console.error(err)
+      logError('components/PlaceSearch', err)
       setResults([])
       setStatus('error')
       setMessage(errorText(err))

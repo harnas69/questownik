@@ -11,6 +11,7 @@ import { fetchSessions, loadRouteInfo, subscribeSessions } from '../lib/sessionA
 import type { RouteInfo } from '../lib/sessionApi'
 import { rankingTitle } from '../lib/pageTitle'
 import { useDocumentTitle } from '../lib/useDocumentTitle'
+import { logError } from '../lib/log'
 
 interface RowProps {
   place: number
@@ -76,7 +77,7 @@ export default function RankingPage() {
               setRows(sortRanking(d))
               setUpdatedAt(new Date())
             })
-            .catch((e) => console.error(e))
+            .catch((e) => logError('pages/RankingPage', e))
         await refresh()
         if (cancelled) return
         unsubscribe = subscribeSessions(r.id, refresh)

@@ -22,6 +22,7 @@ import './styles/account.css'
 import './styles/ranking.css'
 import './styles/media.css'
 import { initTheme } from './lib/theme'
+import { logError } from './lib/log'
 
 const EditorPage = lazy(() => import('./pages/EditorPage'))
 const RankingPage = lazy(() => import('./pages/RankingPage'))
@@ -86,6 +87,6 @@ createRoot(document.getElementById('root')!).render(
 // Service worker tylko w wersji produkcyjnej
 if ('serviceWorker' in navigator && import.meta.env.PROD) {
   window.addEventListener('load', () => {
-    navigator.serviceWorker.register('/sw.js').catch((e) => console.error('SW:', e))
+    navigator.serviceWorker.register('/sw.js').catch((e) => logError('SW', e))
   })
 }

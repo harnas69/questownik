@@ -22,6 +22,7 @@ import { isForbidden } from '../lib/teacherApi'
 import { useMediaQuery } from '../lib/useMediaQuery'
 import type { DraftPoint } from '../types/route'
 import PlaceSearch from '../components/PlaceSearch'
+import { logError } from '../lib/log'
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
 const EMPTY = fingerprint({ title: '', points: [], allowManual: false })
@@ -154,7 +155,7 @@ function Editor({ uid }: { uid: string }) {
       })
       .catch((e) => {
         if (cancelled) return
-        console.error(e)
+        logError('pages/EditorPage', e)
         setLoadState(isForbidden(e) ? 'denied' : 'error')
       })
     return () => {
@@ -347,7 +348,7 @@ function Editor({ uid }: { uid: string }) {
       setAttempted(false)
       setSaved(true)
     } catch (e) {
-      console.error(e)
+      logError('pages/EditorPage', e)
       setError(accountErrorMessage(e))
     } finally {
       setSaving(false)
@@ -362,7 +363,7 @@ function Editor({ uid }: { uid: string }) {
       const code = await launchGame(templateId)
       navigate(`/nauczyciel/${code}#konto`)
     } catch (e) {
-      console.error(e)
+      logError('pages/EditorPage', e)
       setError(accountErrorMessage(e))
       setLaunching(false)
     }

@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import jsQR from 'jsqr'
+import { logError } from '../lib/log'
 
 interface Props {
   onResult: (text: string) => void
@@ -91,7 +92,7 @@ export default function QrScanner({ onResult, onClose }: Props) {
         }
         raf = requestAnimationFrame(tick)
       } catch (e) {
-        console.error(e)
+        logError('components/QrScanner', e)
         const name = (e as { name?: string } | null)?.name
         setError(
           name === 'NotAllowedError'

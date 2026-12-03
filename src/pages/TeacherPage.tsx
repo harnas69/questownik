@@ -24,6 +24,7 @@ import {
 import type { Overview, PhotoItem, TeamResult } from '../lib/teacherApi'
 import { forgetKey, readKey, storeKey } from '../lib/teacherKey'
 import { TASK_LABELS } from '../types/route'
+import { logError } from '../lib/log'
 
 function fmt(ms: number): string {
   const s = Math.floor(ms / 1000)
@@ -111,7 +112,7 @@ export default function TeacherPage() {
       setChosen((c) => c ?? (o.teams === 0 ? 'join' : 'results'))
       setError(null)
     } catch (e) {
-      console.error(e)
+      logError('pages/TeacherPage', e)
       if (isForbidden(e)) rejectKey()
       else setError('Nie udało się wczytać danych. Sprawdź internet.')
     }
@@ -143,7 +144,7 @@ export default function TeacherPage() {
     try {
       await fn()
     } catch (e) {
-      console.error(e)
+      logError('pages/TeacherPage', e)
       if (isForbidden(e)) rejectKey()
       else setError(failMsg)
     }

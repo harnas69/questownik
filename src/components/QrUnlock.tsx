@@ -5,6 +5,7 @@ import { classifyRpcError } from '../lib/rpcError'
 import { unlockPoint } from '../lib/sessionApi'
 import { unlockMessage } from '../lib/unlockMessage'
 import FocusHeading from './FocusHeading'
+import { logError } from '../lib/log'
 
 const QrScanner = lazy(() => import('./QrScanner'))
 
@@ -39,7 +40,7 @@ export default function QrUnlock({
         await unlockPoint(sessionId, token)
         onUnlocked()
       } catch (e) {
-        console.error(e)
+        logError('components/QrUnlock', e)
         setMessage(unlockMessage(classifyRpcError(e), index))
       } finally {
         setBusy(false)

@@ -3,6 +3,7 @@ import type { FormEvent } from 'react'
 import { accountErrorMessage, publishTemplate } from '../lib/accountApi'
 import type { TemplateItem } from '../lib/accountApi'
 import { LEVELS, SUBJECTS } from '../lib/categories'
+import { logError } from '../lib/log'
 
 interface Props {
   template: TemplateItem
@@ -28,7 +29,7 @@ export default function PublishForm({ template: t, onDone, onError }: Props) {
         pub ? 'Trasa jest widoczna w bibliotece.' : 'Trasa została wycofana z biblioteki.'
       )
     } catch (e) {
-      console.error(e)
+      logError('components/PublishForm', e)
       onError(accountErrorMessage(e))
     } finally {
       setBusy(false)

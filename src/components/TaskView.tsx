@@ -4,6 +4,7 @@ import type { AnswerResult, GamePoint } from '../types/game'
 import { isGameClosed, isPointLocked, submitAnswer, submitPhoto } from '../lib/sessionApi'
 import { resizeToJpeg } from '../lib/image'
 import FocusHeading from './FocusHeading'
+import { logError } from '../lib/log'
 
 interface Props {
   point: GamePoint
@@ -62,7 +63,7 @@ export default function TaskView({ point, index, total, sessionId, onNext, onLoc
     try {
       setPhoto(await resizeToJpeg(file))
     } catch (err) {
-      console.error(err)
+      logError('components/TaskView', err)
       setPhotoError('Nie udało się odczytać zdjęcia. Spróbuj zrobić je jeszcze raz.')
     } finally {
       setPreparing(false)
@@ -93,7 +94,7 @@ export default function TaskView({ point, index, total, sessionId, onNext, onLoc
         setState('wrong')
       }
     } catch (e) {
-      console.error(e)
+      logError('components/TaskView', e)
       if (isGameClosed(e)) setClosed(true)
       else if (isPointLocked(e) && onLocked) onLocked()
       else setNetError(true)

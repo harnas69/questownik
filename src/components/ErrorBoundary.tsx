@@ -7,6 +7,7 @@ import {
   safeSessionStorage,
   tryChunkReload,
 } from '../lib/chunkReload'
+import { logError } from '../lib/log'
 
 function describeError(error: unknown): string {
   if (error instanceof Error) return `${error.name}: ${error.message}`
@@ -53,7 +54,7 @@ export function ErrorScreen({ kind, detail }: { kind: 'generic' | 'chunk'; detai
 export function RouteErrorFallback() {
   const error = useRouteError()
   useEffect(() => {
-    console.error(error)
+    logError('components/ErrorBoundary', error)
   }, [error])
   return (
     <ErrorScreen
@@ -93,7 +94,7 @@ class Boundary extends Component<BoundaryProps, BoundaryState> {
   }
 
   componentDidCatch(error: unknown, info: ErrorInfo) {
-    console.error('ErrorBoundary:', error, info.componentStack)
+    logError('ErrorBoundary', error, { componentStack: info.componentStack })
     if (!isChunkLoadError(error)) return
     // Jedno przeładowanie na sesję: kolejny taki błąd pokazuje ekran błędu zamiast pętli
     if (tryChunkReload(safeSessionStorage())) {

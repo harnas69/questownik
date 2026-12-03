@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import QRCode from 'qrcode'
 import CopyButton from './CopyButton'
+import { logError } from '../lib/log'
 
 export default function GameShare({ code }: { code: string }) {
   const gameUrl = `${window.location.origin}/gra/${code}`
@@ -13,7 +14,7 @@ export default function GameShare({ code }: { code: string }) {
       .then((url) => {
         if (!cancelled) setQr(url)
       })
-      .catch((e) => console.error(e))
+      .catch((e) => logError('components/GameShare', e))
     return () => {
       cancelled = true
     }

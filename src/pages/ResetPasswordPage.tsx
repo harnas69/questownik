@@ -4,6 +4,7 @@ import { Link } from 'react-router-dom'
 import PasswordField from '../components/PasswordField'
 import { PageSkeleton } from '../components/Skeleton'
 import { passwordErrorMessage, updatePassword, useAuth } from '../lib/auth'
+import { logError } from '../lib/log'
 
 export default function ResetPasswordPage() {
   const { user, loading } = useAuth()
@@ -38,7 +39,7 @@ export default function ResetPasswordPage() {
       await updatePassword(pw)
       setDone(true)
     } catch (error) {
-      console.error(error)
+      logError('pages/ResetPasswordPage', error)
       setFormError(passwordErrorMessage(error))
     } finally {
       setBusy(false)

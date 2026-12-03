@@ -6,6 +6,7 @@ import { getQrCodes, isForbidden } from '../lib/teacherApi'
 import type { QrCodeItem } from '../lib/teacherApi'
 import { readKey } from '../lib/teacherKey'
 import { BlockSkeleton } from '../components/Skeleton'
+import { logError } from '../lib/log'
 
 export default function QrSheetPage() {
   const code = (useParams().code ?? '').toUpperCase()
@@ -36,7 +37,7 @@ export default function QrSheetPage() {
         if (!cancelled) setImages(Object.fromEntries(entries))
       })
       .catch((e) => {
-        console.error(e)
+        logError('pages/QrSheetPage', e)
         if (!cancelled)
           setError(
             isForbidden(e)

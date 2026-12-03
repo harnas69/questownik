@@ -16,6 +16,7 @@ import { summarizeTypes } from '../lib/library'
 import { EMPTY_FILTERS, activeChips, countActive, removeFilter } from '../lib/libraryFilters'
 import type { LibraryFilters } from '../lib/libraryFilters'
 import { plural } from '../lib/plural'
+import { logError } from '../lib/log'
 
 const PAGE = 20
 
@@ -67,7 +68,7 @@ export default function LibraryPage() {
         setTotal(r.total)
       })
       .catch((e) => {
-        console.error(e)
+        logError('pages/LibraryPage', e)
         if (id === req.current)
           setError('Nie udało się wczytać biblioteki. Sprawdź internet i spróbuj ponownie.')
       })
@@ -95,7 +96,7 @@ export default function LibraryPage() {
       setItems([...items, ...r.items])
       setTotal(r.total)
     } catch (e) {
-      console.error(e)
+      logError('pages/LibraryPage', e)
       setError('Nie udało się wczytać kolejnych tras.')
     } finally {
       setLoadingMore(false)
@@ -109,7 +110,7 @@ export default function LibraryPage() {
       const code = await launchGame(it.id)
       navigate(`/nauczyciel/${code}#konto`)
     } catch (e) {
-      console.error(e)
+      logError('pages/LibraryPage', e)
       setError(accountErrorMessage(e))
       setBusyId(null)
     }
@@ -123,7 +124,7 @@ export default function LibraryPage() {
       const id = await copyTemplate(it.id)
       setNotice({ text: `Skopiowano trasę „${it.title}” do Twoich tras.`, editId: id })
     } catch (e) {
-      console.error(e)
+      logError('pages/LibraryPage', e)
       setError(accountErrorMessage(e))
     } finally {
       setBusyId(null)
@@ -140,7 +141,7 @@ export default function LibraryPage() {
       setReportingId(null)
       setNotice({ text: 'Dziękujemy za zgłoszenie. Trasy zgłoszone przez kilka osób są ukrywane.' })
     } catch (err) {
-      console.error(err)
+      logError('pages/LibraryPage', err)
       setError(accountErrorMessage(err))
     } finally {
       setBusyId(null)
